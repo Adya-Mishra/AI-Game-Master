@@ -1,0 +1,75 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Environment
+.env
+!.env.example
+
+# Database
+*.db
+*.sqlite3
+
+# ChromaDB
+chroma_data/
+
+# Static assets (generated — don't commit)
+backend/static/assets/maps/*.png
+backend/static/assets/maps/*.jpg
+backend/static/assets/maps/*.svg
+backend/static/assets/portraits/*.png
+backend/static/assets/portraits/*.jpg
+backend/static/assets/portraits/*.svg
+backend/static/assets/scenes/*.png
+backend/static/assets/scenes/*.jpg
+
+# Keep directory structure
+!backend/static/assets/maps/.gitkeep
+!backend/static/assets/portraits/.gitkeep
+!backend/static/assets/scenes/.gitkeep
+
+# Alembic
+alembic/versions/*.pyc
+
+# Node
+node_modules/
+.next/
+out/
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerignore
+
+# Tool output
+repomix-output.*

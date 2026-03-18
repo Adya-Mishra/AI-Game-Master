@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --parchment: #f5e6c8;
+  --parchment-dark: #e8d4a8;
+  --ink: #1a1208;
+  --ink-light: #2d2010;
+  --blood: #8b0000;
+  --gold: #c9962a;
+  --stone: #2a2218;
+  --stone-mid: #3d3428;
+  --ember: #ff6b35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: var(--ink);
+  color: var(--parchment);
+  font-family: 'Crimson Text', Georgia, Cambria, 'Times New Roman', serif;
+  min-height: 100vh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 150, 42, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 150, 42, 0.5);
+}
+
+/* ── Glassmorphism panels ─────────────────────────────────────────────────── */
+.glass-panel {
+  background: rgba(26, 18, 8, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 150, 42, 0.12);
+}
+
+.glass-panel-light {
+  background: rgba(45, 32, 16, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(201, 150, 42, 0.08);
+}
+
+/* ── Typewriter cursor ────────────────────────────────────────────────────── */
+.cursor::after {
+  content: '▊';
+  animation: blink 1s step-end infinite;
+  color: var(--gold);
+  font-size: 0.8em;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ── Narrative text styling ───────────────────────────────────────────────── */
+.narrative-text {
+  font-family: 'Crimson Text', Georgia, serif;
+  line-height: 1.85;
+  letter-spacing: 0.015em;
+  font-size: 1.05rem;
+}
+
+/* ── Torch glow effect ────────────────────────────────────────────────────── */
+.torch-glow {
+  box-shadow:
+    0 0 30px rgba(201, 150, 42, 0.12),
+    0 0 60px rgba(201, 150, 42, 0.06),
+    inset 0 1px 0 rgba(201, 150, 42, 0.08);
+}
+
+/* ── Input styling ────────────────────────────────────────────────────────── */
+.action-input {
+  background: rgba(26, 18, 8, 0.85);
+  border: 1px solid rgba(201, 150, 42, 0.3);
+  color: var(--parchment);
+  caret-color: var(--gold);
+  font-family: 'Crimson Text', Georgia, serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.action-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(201, 150, 42, 0.15), 0 0 20px rgba(201, 150, 42, 0.08);
+}
+
+.action-input::placeholder {
+  color: rgba(245, 230, 200, 0.3);
+}
+
+/* ── Portrait frame ───────────────────────────────────────────────────────── */
+.portrait-frame {
+  border: 2px solid rgba(201, 150, 42, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(201, 150, 42, 0.2),
+    0 4px 20px rgba(0, 0, 0, 0.6),
+    inset 0 0 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Stat bars ────────────────────────────────────────────────────────────── */
+.health-bar-fill {
+  background: linear-gradient(90deg, #8b0000, #c41c1c);
+  box-shadow: 0 0 8px rgba(196, 28, 28, 0.4);
+  transition: width 0.5s ease;
+}
+
+.mana-bar-fill {
+  background: linear-gradient(90deg, #2a5298, #3a6bc4);
+  box-shadow: 0 0 8px rgba(58, 107, 196, 0.4);
+  transition: width 0.5s ease;
+}
+
+/* ── Divider ──────────────────────────────────────────────────────────────── */
+.ornate-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1rem 0;
+  opacity: 0.4;
+}
+
+/* ── Map hero ─────────────────────────────────────────────────────────────── */
+.map-hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.8s ease-in-out;
+}
+
+.map-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 18, 8, 0.2) 0%,
+    rgba(26, 18, 8, 0.4) 50%,
+    rgba(26, 18, 8, 0.95) 100%
+  );
+  pointer-events: none;
+}
+
+/* ── Parchment narrative card ─────────────────────────────────────────────── */
+.narrative-card {
+  background: linear-gradient(135deg, rgba(45, 32, 16, 0.8) 0%, rgba(35, 26, 14, 0.9) 100%);
+  border: 1px solid rgba(201, 150, 42, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ── NPC dialogue bubble ──────────────────────────────────────────────────── */
+.dialogue-bubble {
+  background: rgba(45, 32, 16, 0.9);
+  border: 1px solid rgba(201, 150, 42, 0.15);
+  border-radius: 12px;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.dialogue-bubble-player {
+  background: rgba(26, 18, 8, 0.9);
+  border: 1px solid rgba(138, 155, 168, 0.15);
+  border-radius: 12px;
+  border-bottom-right-radius: 4px;
+}
+
+/* ── Ambient ember particles ──────────────────────────────────────────────── */
+@keyframes ember-float {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.2; }
+  100% {
+    transform: translateY(-100px) translateX(30px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+.ember-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--ember);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--ember), 0 0 12px rgba(255, 107, 53, 0.3);
+  animation: ember-float 4s ease-out infinite;
+  pointer-events: none;
+}
+
+/* ── Gold text shimmer ────────────────────────────────────────────────────── */
+.text-shimmer {
+  background: linear-gradient(90deg, #c9962a, #e8b84b, #c9962a);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: -200% center; }
+  50% { background-position: 200% center; }
+}
+
+/* ── Button styles ────────────────────────────────────────────────────────── */
+.btn-gold {
+  background: linear-gradient(135deg, #c9962a, #e8b84b);
+  color: #1a1208;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 12px rgba(201, 150, 42, 0.3);
+}
+
+.btn-gold:hover {
+  box-shadow: 0 4px 24px rgba(201, 150, 42, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active {
+  transform: scale(0.97);
+}
+
+/* ── Location transition overlay ──────────────────────────────────────────── */
+.location-transition {
+  animation: locationPulse 1.2s ease-in-out;
+}
+
+@keyframes locationPulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
