@@ -49,6 +49,18 @@ settings = get_settings()
 _JSON_BLOCK_RE = re.compile(r"```json\s*(.*?)\s*```", re.DOTALL)
 
 
+def _deep_get(d: dict, key: str) -> object | None:
+    """Recursively search a nested dict for *key* and return its value."""
+    if key in d:
+        return d[key]
+    for v in d.values():
+        if isinstance(v, dict):
+            found = _deep_get(v, key)
+            if found is not None:
+                return found
+    return None
+
+
 def _normalise_json_str(raw: str) -> str:
     """
     LLMs sometimes echo {{ / }} from the prompt example.
@@ -399,7 +411,7 @@ class DungeonMasterAgent:
         session.turn_count += 1
 
         # Build and yield the world update payload
-        world_update = self._parse_world_update(structured, session)
+        world_update = self._parse_world_update(structured, session, narrative_only)
         yield ("", world_update)
 
     # ─────────────────────────────────────────────────────────────────────────
@@ -407,7 +419,7 @@ class DungeonMasterAgent:
     # ─────────────────────────────────────────────────────────────────────────
 
     def _parse_world_update(
-        self, structured: dict, session: GameSession
+        self, structured: dict, session: GameSession, narrative: str = ""
     ) -> WorldUpdatePayload:
         """
         Parse the structured JSON from the DM response into a WorldUpdatePayload
@@ -416,30 +428,31 @@ class DungeonMasterAgent:
         update = WorldUpdatePayload()
 
         # ── Scene mood & image prompt FIRST (always set, even on errors) ──────
-        scene_mood = structured.get("scene_mood") if structured else None
+        # Use _deep_get because the LLM sometimes nests these fields
+        # inside npc_disposition_changes instead of at the top level.
+        scene_mood = _deep_get(structured, "scene_mood") if structured else None
         if isinstance(scene_mood, str) and scene_mood.strip():
             update.scene_mood = scene_mood.strip()
         else:
             update.scene_mood = "neutral"
 
-        scene_image_prompt = structured.get("scene_image_prompt") if structured else None
+        scene_image_prompt = _deep_get(structured, "scene_image_prompt") if structured else None
         if isinstance(scene_image_prompt, str) and scene_image_prompt.strip():
             update.scene_image_prompt = scene_image_prompt.strip()
         else:
-            loc = session.locations.get(session.player.current_location_id) if session.player else None
-            if loc:
-                biome = loc.biome or "fantasy landscape"
-                name = loc.name or "unknown location"
-                update.scene_image_prompt = f"{biome} scene, {name}, atmospheric dark fantasy"
-            else:
-                update.scene_image_prompt = "dark fantasy landscape, atmospheric, moody"
+            # Build a rich fallback from the narrative text + location info
+            update.scene_image_prompt = self._build_fallback_scene_prompt(
+                narrative, session
+            )
 
         logger.info("Scene fields — mood: %s, prompt: %s", update.scene_mood, update.scene_image_prompt)
 
         if not structured:
             return update
 
-        # ── All other processing (wrapped in try-except for safety) ───────────
+        # ── All other processing (wrapped in try-except for safety) ──────────
+        # NOTE: location_changed logic may still reference fields only from
+        #       top-level structured dict (not deeply nested), which is fine.
         try:
             # ── Location change ──────────────────────────────────────────────
             if structured.get("location_changed") and structured.get("new_location_id"):
@@ -548,4 +561,42 @@ class DungeonMasterAgent:
             logger.error("Error processing world update (scene fields preserved): %s", exc, exc_info=True)
 
         return update
+
+    # ─────────────────────────────────────────────────────────────────────────
+    # Fallback Scene Prompt Generation
+    # ─────────────────────────────────────────────────────────────────────────
+
+    @staticmethod
+    def _build_fallback_scene_prompt(
+        narrative: str, session: GameSession
+    ) -> str:
+        """
+        Build a descriptive scene prompt from the narrative text when the
+        LLM doesn't include scene_image_prompt in its JSON output.
+        """
+        # Take first two sentences of narrative (much better than generic fallback)
+        if narrative:
+            # Split on sentence-ending punctuation
+            import re as _re
+            sentences = _re.split(r'(?<=[.!?])\s+', narrative.strip())
+            # Take first 2 sentences, cap at ~40 words
+            snippet = " ".join(sentences[:2])
+            words = snippet.split()
+            if len(words) > 40:
+                snippet = " ".join(words[:40])
+        else:
+            snippet = ""
+
+        loc = (
+            session.locations.get(session.player.current_location_id)
+            if session.player
+            else None
+        )
+        biome = loc.biome if loc and loc.biome else "fantasy landscape"
+        loc_name = loc.name if loc and loc.name else "unknown location"
+
+        if snippet:
+            return f"{snippet}, dark fantasy {biome} atmosphere"
+        else:
+            return f"{biome} scene, {loc_name}, atmospheric dark fantasy"
 

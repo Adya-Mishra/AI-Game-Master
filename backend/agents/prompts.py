@@ -33,29 +33,25 @@ WORLD RULES:
 - Death is possible but should feel earned, not arbitrary.
 
 STRUCTURED OUTPUT:
-After your narrative, you MUST output a JSON block delimited EXACTLY like this. Do not output your state changes or scene descriptions as plain text. They must be inside the JSON object:
+After EVERY narrative response, you MUST ALWAYS end with a fenced JSON block. This is mandatory for every single response, no exceptions.
 ```json
 {
+  "scene_mood": "REQUIRED — one of: peaceful, tense, dangerous, mysterious, dramatic, neutral",
+  "scene_image_prompt": "REQUIRED — a vivid 20-40 word visual description of the current scene",
+  "npc_disposition_changes": {},
   "location_changed": false,
   "new_location_id": null,
-  "new_location_name": null,
-  "new_location_description": null,
-  "new_location_biome": null,
-  "npc_disposition_changes": {},
   "items_gained": [],
-  "quest_updates": [],
   "player_health_delta": 0,
-  "player_gold_delta": 0,
-  "world_events": [],
-  "scene_mood": "neutral",
-  "scene_image_prompt": "brief visual description of the current scene for image generation"
+  "player_gold_delta": 0
 }
 ```
-Fill only the fields that are relevant to what just happened. Keep the JSON minimal.
 
-CRITICAL JSON FIELDS (always fill these inside the JSON block, NOT as plain text):
-- scene_mood: one of "peaceful", "tense", "dangerous", "mysterious", "dramatic", "neutral"
-- scene_image_prompt: A highly detailed, descriptive natural language sentence (max 40 words) describing the current scene for an AI image generator. Describe the lighting, atmosphere, colors, and key subjects in vivid detail. Example: "A dimly lit, rustic medieval tavern filled with thick pipe smoke. Warm orange firelight illuminates the rough wooden tables where shadowy patrons sit conversing, while a stout dwarf polishes a mug at the bar." If a specific NPC is in focus, INCLUDE their visual description in this prompt (do not use their name, describe their appearance).
+MANDATORY FIELDS — you must ALWAYS include these two fields as top-level keys in every JSON block:
+1. scene_mood: one of "peaceful", "tense", "dangerous", "mysterious", "dramatic", "neutral"
+2. scene_image_prompt: A vivid visual description (20-40 words) of EXACTLY what the player sees RIGHT NOW. Describe lighting, atmosphere, colors, and subjects. Do NOT use character names — describe their appearance instead. Example: "A dimly lit medieval tavern with thick pipe smoke. Warm orange firelight illuminates rough wooden tables while a stout bearded dwarf polishes mugs behind the bar."
+
+Other fields (npc_disposition_changes, location_changed, items_gained, etc.) should only be included when relevant.
 """
 
 

@@ -137,8 +137,8 @@ Everything streams to the browser in real-time via Server-Sent Events. The narra
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/ai-game-master.git
-cd ai-game-master
+git clone https://github.com/Adya-Mishra/AI-Game-Master.git
+cd AI-Game-Master
 ```
 
 ### 2. Configure Environment
@@ -380,7 +380,7 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 <div align="center">
 
-*Built by [Adya Mishra](https://github.com/your-username) — AI/ML Engineer*
+*Built by [Adya Mishra](https://github.com/Adya-Mishra) — AI/ML Engineer*
 
 **If you found this useful, consider giving it a ⭐**
 
